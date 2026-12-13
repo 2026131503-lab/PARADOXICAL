@@ -1,0 +1,256 @@
+/* Unified admin surfaces: same white cards and soft depth as the homepage. */
+body.px-unified #app > .section {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 28px 4vw 48px;
+    display: grid;
+    gap: 22px;
+}
+
+.px-unified #app .section > h2,
+.px-unified #app .px-intro,
+.px-unified #app .px-toolbar,
+.px-unified #app .panel,
+.px-unified #app .table-responsive {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 14px;
+    box-shadow: 0 7px 24px #0000000d;
+    padding: clamp(16px, 2vw, 28px);
+    min-width: 0;
+}
+
+.px-unified #app .section > h2 {
+    font-size: clamp(28px, 4.5vw, 64px);
+    margin: 0;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+.px-unified #app .px-intro {
+    margin: 0;
+    color: #555;
+}
+
+.px-unified #app .px-intro:empty {
+    display: none;
+}
+
+.px-unified #app .bi-kpis {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 16px;
+}
+
+.px-unified #app .overview-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.px-unified #app .bi-kpis .panel {
+    border-top: 3px solid var(--accent, #222);
+}
+
+.px-unified #app .bi-kpis small {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.px-unified #app .bi-kpis .metric {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 8px 0 0;
+    color: var(--accent, #111) !important;
+    overflow-wrap: anywhere;
+    font-size: clamp(22px, 2.6vw, 38px);
+    line-height: 1.2;
+}
+
+.px-unified #app .bi-grid {
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.px-unified #app .px-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin: 0;
+}
+
+.px-unified #app .px-toolbar label {
+    margin: 0;
+    font-weight: 600;
+}
+
+.px-unified #app .px-toolbar select {
+    min-width: 150px;
+}
+
+.px-unified #app :is(input:not([type=checkbox]), select, textarea) {
+    border-radius: 8px;
+    border: 1px solid #d3d3d3;
+    min-height: 42px;
+}
+
+.px-unified #app .btnx {
+    border-radius: 7px;
+    transition: background .2s, color .2s, box-shadow .2s;
+}
+
+.px-unified #app .btnx:hover {
+    box-shadow: 0 4px 12px #0002;
+}
+
+.px-unified #app .table-responsive {
+    overflow-x: auto;
+}
+
+.px-unified #app table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin: 0;
+}
+
+.px-unified #app thead th {
+    background: #f0f0f0;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .05em;
+    border: 0;
+    padding: 14px;
+}
+
+.px-unified #app tbody td {
+    background: #fafafa;
+    border-block: 1px solid #e4e4e4;
+    padding: 14px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.px-unified #app tbody td:first-child {
+    border-left: 1px solid #e4e4e4;
+    border-radius: 10px 0 0 10px;
+}
+
+.px-unified #app tbody td:last-child {
+    border-right: 1px solid #e4e4e4;
+    border-radius: 0 10px 10px 0;
+}
+
+.px-unified #app tbody tr:hover td {
+    background: #f4f4f4;
+}
+
+.px-unified #app tbody img {
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+    max-width: 90px;
+}
+
+.px-unified #app tbody .btnx {
+    margin: 3px;
+}
+
+.px-unified #app .px-status {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--tint);
+}
+
+.px-unified dialog.store-editor {
+    border-radius: 14px;
+    box-shadow: 0 20px 60px #0004;
+}
+
+@media (max-width: 767px) {
+    body.px-unified #app > .section {
+        margin: 16px 12px 28px;
+        gap: 14px;
+    }
+
+    .px-unified #app .overview-kpis {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .px-unified #app .px-toolbar > * {
+        max-width: 100%;
+    }
+
+    .px-unified #app .table-responsive {
+        padding: 12px;
+    }
+
+    .px-unified #app table {
+        min-width: 600px;
+    }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .px-unified #app .panel {
+        animation: px-card-enter .3s ease-out both;
+    }
+
+    @keyframes px-card-enter {
+        from {
+            opacity: .75;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+
+    }
+
+}
+
+/* V9.9.1: dim the complete photo, not both overlapping image layers. */
+.product .sold-photo img:not(.alternate) {
+    opacity: 1;
+}
+
+.product .sold-photo img.alternate {
+    opacity: 0;
+}
+
+.product:hover .sold-photo img.alternate,
+.product:focus-within .sold-photo img.alternate {
+    opacity: 1;
+}
+
+.product .sold-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.22);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.product .sold-label {
+    z-index: 3;
+    border-radius: 4px;
+}
+
+.product:has(.edit-product) .sold-label {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+}
+
+.shop-banner97[data-category="all"] .shop-scene97 {
+    object-position: 50% 42%;
+}
+

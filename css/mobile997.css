@@ -1,0 +1,303 @@
+/* Mobile/tablet layout only; desktop and application data remain unchanged. */
+@media screen and (max-width:1199px) {
+    header .navbar {
+        justify-content:space-between!important;
+        align-items:center;
+        gap:8px
+    }
+
+    header #nav:not(.is-open) {
+        display:none!important
+    }
+
+    header #nav.is-open {
+        display:block!important;
+        max-height:65vh;
+        max-height:65dvh;
+        overflow:auto;
+        padding:8px 0 12px
+    }
+
+    header #nav .navbar-nav {
+        flex-direction:column!important;
+        gap:6px;
+        width:100%
+    }
+
+    header #nav .navbar-nav>a,header #nav .px-dropdown-trigger,header #nav .nav-logout {
+        min-height:44px;
+        padding:12px!important;
+        border:1px solid #e5e5e5;
+        border-radius:9px;
+        background:#fff;
+        display:flex;
+        align-items:center
+    }
+
+    header #nav .px-dropdown-panel {
+        margin:6px 0 6px 12px;
+        padding:4px 8px;
+        max-width:calc(100% - 12px);
+        min-width:0!important
+    }
+
+    header #nav .px-dropdown-panel a {
+        min-height:44px;
+        display:flex;
+        align-items:center;
+        white-space:normal
+    }
+
+    #app .bi-grid>*,#app .analytics-grid>*,#app .row>* {
+        min-width:0
+    }
+
+}
+
+@media screen and (max-width:767px) {
+    body {
+        font-size:15px;
+        line-height:1.5
+    }
+
+    header .signal {
+        min-height:32px;
+        gap:6px;
+        letter-spacing:0;
+        font-size:9px
+    }
+
+    header .px-back-control {
+        min-height:32px
+    }
+
+    #app {
+        min-width:0;
+        width:100%
+    }
+
+    #app > .section {
+        width:auto;
+        min-width:0;
+        overflow-wrap:anywhere
+    }
+
+    #app .section>h2 {
+        font-size:clamp(27px,7.5vw,42px);
+        line-height:1.05
+    }
+
+    #app .panel,#app .record-card {
+        padding:16px;
+        min-width:0
+    }
+
+    #app .record-grid {
+        grid-template-columns:minmax(0,1fr)
+    }
+
+    #app .record-card dl {
+        grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+
+    #app .record-card dd {
+        overflow-wrap:anywhere
+    }
+
+    #app .record-top .record-status {
+        height:auto;
+        min-height:32px;
+        line-height:1.4
+    }
+
+    #app .product-grid {
+        gap:12px!important
+    }
+
+    #app .product {
+        min-width:0;
+        box-shadow:0 4px 14px #0000000d;
+        border:1px solid #ddd;
+        border-radius:10px
+    }
+
+    #app .product .photo {
+        width:100%;
+        min-width:0
+    }
+
+    #app .product .edit-product {
+        min-height:44px;
+        max-width:100%;
+        white-space:normal
+    }
+
+    #app .archive-category91 {
+        display:flex;
+        flex-wrap:wrap;
+        gap:7px
+    }
+
+    #app .archive-category91 a {
+        min-height:44px;
+        display:inline-flex;
+        align-items:center
+    }
+
+    #app .row.g-2>*,#app .row.g-4>* {
+        width:100%;
+        max-width:100%;
+        flex:0 0 100%
+    }
+
+    #app .bi-tools,#app .px-toolbar {
+        flex-wrap:wrap;
+        gap:10px
+    }
+
+    #app .bi-tools>*,#app .px-toolbar>* {
+        flex:1 1 100%;
+        min-width:0!important;
+        width:100%;
+        max-width:100%
+    }
+
+    #app .bi-grid,#app .analytics-grid {
+        grid-template-columns:minmax(0,1fr)!important
+    }
+
+    #app .bi-chart canvas {
+        max-width:100%!important
+    }
+
+    #app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+        font-size:16px;
+        max-width:100%;
+        min-height:44px
+    }
+
+    #app .btnx,dialog .btnx {
+        min-height:44px;
+        white-space:normal;
+        overflow-wrap:anywhere
+    }
+
+    #app .table-responsive {
+        padding:12px;
+        overflow-x:auto
+    }
+
+    /* Keep actual table cells and controls; labels are populated from original headers. */
+ #app table.mobile-record-table {
+        display:block;
+        min-width:0!important;
+        width:100%;
+        border-spacing:0
+    }
+
+    #app table.mobile-record-table thead {
+        position:absolute;
+        width:1px;
+        height:1px;
+        overflow:hidden;
+        clip-path:inset(50%)
+    }
+
+    #app table.mobile-record-table tbody {
+        display:grid;
+        gap:14px;
+        width:100%
+    }
+
+    #app table.mobile-record-table tr {
+        display:grid;
+        gap:0;
+        border:1px solid #ddd;
+        border-radius:10px;
+        background:#fff;
+        padding:10px;
+        box-shadow:0 3px 12px #0000000b
+    }
+
+    #app table.mobile-record-table td {
+        display:block;
+        width:100%;
+        min-width:0;
+        border:0;
+        border-bottom:1px solid #eee;
+        border-radius:0;
+        padding:10px 4px;
+        background:transparent;
+        white-space:normal;
+        overflow-wrap:anywhere
+    }
+
+    #app table.mobile-record-table td:last-child {
+        border:0
+    }
+
+    #app table.mobile-record-table td[data-mobile-label]:not([data-mobile-label=""])::before {
+        content:attr(data-mobile-label);
+        display:block;
+        font-size:11px;
+        font-weight:700;
+        text-transform:uppercase;
+        color:#666;
+        margin-bottom:5px
+    }
+
+    #app table.mobile-record-table td :is(select,input:not([type=checkbox]),button) {
+        max-width:100%
+    }
+
+    #app table.mobile-record-table td img {
+        max-width:90px;
+        height:auto
+    }
+
+    dialog {
+        max-width:calc(100% - 20px);
+        max-height:90dvh;
+        overflow:auto;
+        overscroll-behavior:contain
+    }
+
+    .px-chat-log {
+        max-height:42dvh;
+        overflow:auto
+    }
+
+    .auth-form {
+        max-width:calc(100% - 24px)
+    }
+
+    footer {
+        overflow-wrap:anywhere
+    }
+
+}
+
+@media screen and (max-width:380px) {
+    #app .record-card dl {
+        grid-template-columns:1fr
+    }
+
+    #app .product-grid {
+        gap:8px!important
+    }
+
+    #app .product {
+        padding:7px
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important
+    }
+
+}
+

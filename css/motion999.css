@@ -1,0 +1,153 @@
+/* Motion & Depth — monochrome editorial surfaces. */
+body:not(.auth-only) {
+    background: #f5f5f5;
+}
+
+.motion-marquee {
+    padding: 9px 0;
+    font-size: 16px;
+    background: #111;
+    color: #fff;
+}
+
+.motion-hero {
+    background: #141414;
+    height: clamp(430px, 67vh, 740px);
+    isolation: isolate;
+}
+
+.motion-media, .motion-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.motion-hero::after {
+    background: linear-gradient(90deg, #000b, #0002 85%), linear-gradient(0deg, #0008, transparent 65%);
+}
+
+.motion-hero .hero-content {
+    text-shadow: 0 3px 24px #0009;
+}
+
+.motion-hero .btnx {
+    background: #fff;
+    color: #111;
+    border-color: #fff;
+    text-shadow: none;
+}
+
+.motion-section, body:not(.auth-only):not([data-page="home"]) #app > .section {
+    margin: 24px 4vw;
+    padding: clamp(20px, 3vw, 48px);
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px #0000000b;
+}
+
+#app .panel, #app .metric, #app .product, #app .table-responsive, #app .auth-form {
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px #0000000b;
+}
+
+#app .product {
+    padding: 12px;
+    transition: box-shadow .2s ease;
+}
+
+#app .product:hover {
+    box-shadow: 0 10px 24px #00000018;
+}
+
+#app .table-responsive {
+    padding: 12px;
+}
+
+.motion-feature {
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    margin: 20px 0 28px;
+    border-radius: 8px;
+    background: #151515;
+    color: white;
+    display: flex;
+    align-items: end;
+    isolation: isolate;
+}
+
+.motion-feature picture, .motion-feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.motion-feature > div {
+    width: 100%;
+    padding: 28px;
+    background: linear-gradient(transparent, #000b);
+}
+
+.motion-feature .tag {
+    color: #fff;
+}
+
+.motion-feature h3 {
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 900;
+}
+
+.motion-film {
+    margin: 24px 4vw;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.motion-enter {
+    animation: motion-rise .55s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes motion-rise {
+    from {
+        opacity: .65;
+        translate: 0 24px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .motion-enter, .motion-marquee div {
+        animation: none !important;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .motion-section, body:not(.auth-only):not([data-page="home"]) #app > .section {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .motion-hero {
+        min-height: 400px;
+    }
+
+    .motion-feature {
+        min-height: 180px;
+    }
+
+}
+

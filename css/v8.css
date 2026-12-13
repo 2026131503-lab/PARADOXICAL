@@ -1,0 +1,171 @@
+/* Consistent monochrome management controls */
+.px8-links,.px8-tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.px8-links a {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    color: #111;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.px8-links a:hover {
+    background: #111;
+    color: white;
+}
+
+.px8-tools input,.px8-tools select {
+    flex: 1;
+    min-width: 160px;
+}
+
+.px8-table td {
+    vertical-align: middle;
+}
+
+.px8-table small {
+    display: block;
+    color: #666;
+}
+
+.px8-table .btnx {
+    padding: 9px 12px;
+    min-height: 36px;
+    margin: 3px;
+}
+
+.px8-thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: white;
+}
+
+.px8-table form {
+    min-width: 170px;
+}
+
+.px8-table form>* {
+    margin: 4px 0;
+}
+
+.panel textarea {
+    min-height: 90px;
+}
+
+.panel label {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.bi-chart canvas {
+    max-height: 320px;
+}
+
+.px-message.mine {
+    margin-left: auto;
+    background: #222;
+    color: white;
+}
+
+.px-message.mine small {
+    color: #ddd;
+}
+
+.px-message {
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.px8-links a:focus-visible,.btnx:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: 3px;
+}
+
+@media(max-width:767px) {
+    .px8-tools>* {
+        width: 100%;
+    }
+
+    .section h2 {
+        font-size: clamp(30px,8vw,48px);
+    }
+
+    .px8-table {
+        min-width: 650px;
+    }
+
+}
+
+/* Business Overview V8.9.4 */
+.overview-kpis {
+    grid-template-columns: repeat(3,minmax(0,1fr))!important;
+}
+
+.overview-kpis .panel,.bi-chart {
+    background: #fff;
+    border: 1px solid #e0e5eb;
+    border-radius: 10px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.overview-kpis .metric {
+    font-size: clamp(19px,2.5vw,34px);
+    white-space: nowrap;
+    color: #2563eb;
+}
+
+.overview-kpis .panel:nth-child(1) .metric,.overview-kpis .panel:nth-child(4) .metric {
+    color: #16805c;
+}
+
+.overview-kpis .panel:nth-child(3) .metric {
+    color: #805ad5;
+}
+
+.overview-kpis .panel:nth-child(6) .metric {
+    color: #b45309;
+}
+
+.bi-chart h3 {
+    margin-bottom: 20px;
+}
+
+.bi-chart canvas {
+    max-height: 310px;
+}
+
+.bi-chart .bi-legend {
+    margin-top: 14px;
+}
+
+.bi-chart .bi-bar span {
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:767px) {
+    .overview-kpis {
+        grid-template-columns: repeat(2,minmax(0,1fr))!important;
+    }
+
+    .overview-kpis .panel,.bi-chart {
+        padding: 14px;
+    }
+
+}
+
+@media(max-width:360px) {
+    .overview-kpis {
+        grid-template-columns: 1fr!important;
+    }
+
+}
+

@@ -1,0 +1,117 @@
+/* Reserve the content area during the first network request. */
+body:not(.auth-only) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body:not(.auth-only) #app {
+    flex: 1 0 auto;
+    min-height: 65vh;
+}
+
+body:not(.auth-only) footer {
+    margin-top: auto;
+}
+
+/* V8.9.7 — compact monochrome navigation and profile disclosure. */
+header .signal {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 40px;
+}
+
+header .signal > span {
+    margin-left: auto;
+}
+
+header .px-back-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid #dedede;
+    border-radius: 20px;
+    background: #fff;
+    color: #222;
+    font: 500 11px/1.4 Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+}
+
+header .px-back-control[hidden] {
+    display: none;
+}
+
+header .px-back-control:hover {
+    background: #efefef;
+    border-color: #aaa;
+}
+
+header .navbar {
+    min-height: 76px;
+    gap: 12px;
+}
+
+header #nav .px-dropdown-trigger:hover {
+    color: #555;
+}
+
+header #nav .px-dropdown-panel {
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #00000012;
+}
+
+header #nav .px-admin-account .px-dropdown-panel {
+    min-width: 220px;
+}
+
+header #nav .px-admin-avatar {
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    transition: background-color .15s;
+}
+
+header #nav .px-admin-account summary:hover .px-admin-avatar {
+    background: #eee;
+}
+
+.px-admin-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    border-bottom: 1px solid #e6e6e6;
+    margin-bottom: 4px;
+    color: #222;
+    font: 14px/1.4 Arial, sans-serif;
+}
+
+.px-admin-identity small {
+    color: #666;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+@media (max-width: 1199px) {
+    header #nav .px-dropdown-panel {
+        box-shadow: none;
+    }
+
+}
+
+@media (max-width: 480px) {
+    header .signal {
+        gap: 8px;
+        letter-spacing: .03em;
+        font-size: 9px;
+    }
+
+    header .px-back-control {
+        padding: 4px 7px;
+    }
+
+}
+

@@ -1,0 +1,303 @@
+/* Editorial storefront and muted analytics. */
+header .navbar {
+    padding-block: 6px !important;
+    min-height: 58px;
+}
+
+header .navbar img {
+    max-height: 55px;
+    object-fit: contain;
+}
+
+body[data-page="home"] .motion-hero {
+    min-height: clamp(350px, 60vh, 650px);
+}
+
+body[data-page="home"] .hero h1 {
+    font-size: clamp(42px, 7vw, 110px);
+}
+
+.archive-category91, .archive-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0;
+}
+
+.archive-category91 a, .archive-tabs button {
+    white-space: nowrap;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 9px 18px;
+    color: #222;
+    background: white;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.archive-category91 a:hover, .archive-tabs button[aria-pressed="true"] {
+    background: #222;
+    color: white;
+}
+
+.archive-shop-banner91 {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    height: clamp(150px, 28vw, 330px);
+}
+
+.archive-shop-banner91 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.65);
+}
+
+.archive-shop-banner91 h3 {
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    color: white;
+    font-size: clamp(25px,5vw,70px);
+}
+
+body[data-page="shop"] .product-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+}
+
+.archive-collection91 .product-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(220px,25%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 4px 18px;
+}
+
+.archive-collection91 .product {
+    scroll-snap-align: start;
+}
+
+body[data-page="product"] details {
+    border-bottom: 1px solid #ddd;
+    padding: 14px 0;
+}
+
+body[data-page="product"] summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.overview-kpis .panel .metric {
+    color: #282828 !important;
+    font-size: clamp(20px,3vw,36px);
+    white-space: normal;
+}
+
+#analyticsNotice91 {
+    font-size: 13px;
+    color: #555;
+}
+
+#archiveBag91 {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(440px,100vw);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100%;
+    border: 0;
+    padding: 24px;
+    background: white;
+    color: #111;
+    overflow: auto;
+    box-shadow: -12px 0 40px #0002;
+}
+
+#archiveBag91::backdrop {
+    background: #0005;
+}
+
+.drawer-head91 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 18px;
+}
+
+.drawer-head91 button {
+    border: 0;
+    background: transparent;
+    font-size: 32px;
+}
+
+.drawer-item91 {
+    display: flex;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.drawer-item91 img {
+    width: 100px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.drawer-item91 input {
+    width: 60px;
+}
+
+.drawer-item91 button {
+    display: block;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    padding: 8px 0;
+}
+
+.drawer-bottom91 {
+    padding-top: 20px;
+}
+
+@media(max-width: 700px) {
+    body[data-page="shop"] .product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .archive-collection91 .product-grid {
+        grid-auto-columns: 72%;
+    }
+
+}
+
+@media(prefers-reduced-motion: no-preference) {
+    #archiveBag91[open] {
+        animation: drawer91 .22s ease-out;
+    }
+
+    @keyframes drawer91 {
+        from {
+            transform: translateX(100%);
+        }
+
+        to {
+            transform: translateX(0);
+        }
+
+    }
+
+}
+
+/* V9.7 — photographic category editorial, with independent product inset. */
+.shop-banner97 {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(320px, 53vw, 660px);
+    border-radius: 12px;
+    background: #222;
+}
+
+.shop-scene97 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-banner97::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #000b, transparent 65%);
+    pointer-events: none;
+}
+
+.shop-caption97 {
+    position: absolute;
+    z-index: 2;
+    bottom: 5%;
+    left: 4%;
+    color: white;
+}
+
+.shop-caption97 h1 {
+    color: white;
+    font-size: clamp(36px, 7vw, 110px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 12px 0 0;
+}
+
+.shop-piece97 {
+    position: absolute;
+    right: 4%;
+    top: 8%;
+    width: 28%;
+    height: 68%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f5f5;
+    box-shadow: 0 8px 30px #0004;
+}
+
+.shop-piece97[hidden] {
+    display: none;
+}
+
+.shop-piece97 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.archive-category91 a[aria-current="true"] {
+    background: #222;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .shop-piece97 {
+        width: 34%;
+        height: 45%;
+    }
+
+    .shop-caption97 h1 {
+        font-size: clamp(30px, 9vw, 52px);
+    }
+
+}
+
+/* V9.8.1: crop the portrait campaign around the jerseys, not the legs. */
+.shop-banner97[data-category="jersey"] {
+    height: clamp(260px, 40vw, 510px);
+    background: #126bb9;
+}
+
+.shop-banner97[data-category="jersey"] .shop-scene97 {
+    object-fit: cover;
+    object-position: center 12% !important;
+}
+
+.shop-banner97[data-category="jersey"]::after {
+    background: linear-gradient(0deg, #0008, transparent 35%);
+}
+
+.shop-banner97[data-category="jersey"] .shop-caption97 h1 {
+    font-size: clamp(32px, 5vw, 76px);
+}
+
+@media (max-width: 600px) {
+    .shop-banner97[data-category="jersey"] .shop-scene97 {
+        object-position: center 18% !important;
+    }
+
+}
+

@@ -1,0 +1,308 @@
+/* Responsive finishing layer: loaded after all editorial and account styles. */
+#app, #app > *, .product-grid > *, .bi-grid > *, .bi-kpis > *, .panel {
+    min-width: 0;
+}
+
+#app canvas, #app svg {
+    max-width: 100%;
+}
+
+#app .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+#app .product h3, #app .product small, #app .panel {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width:1199px) {
+    header .navbar {
+        flex-wrap: wrap !important;
+    }
+
+    header #nav {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+
+    header #nav.is-open {
+        max-height: 65dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    header #nav .navbar-nav {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    header #nav .px-dropdown-panel {
+        position: static;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    header .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 8px 14px;
+    }
+
+    body[data-page="home"] #app .product-grid, body[data-page="shop"] #app .product-grid, #app .product-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+    }
+
+    .px-unified #app .bi-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #app .bi-chart {
+        min-width: 0;
+    }
+
+    #app .table-responsive table {
+        min-width: 640px;
+    }
+
+}
+
+@media (max-width:767px) {
+    header .navbar {
+        padding: 6px 14px !important;
+        min-height: 60px;
+    }
+
+    header .navbar-brand img {
+        width: 130px;
+        max-height: 46px;
+    }
+
+    header .signal {
+        padding: 6px 12px;
+        font-size: 9px;
+        letter-spacing: .02em;
+        flex-wrap: wrap;
+    }
+
+    header .signal > span {
+        white-space: nowrap;
+    }
+
+    #app > .section, body:not(.auth-only):not([data-page="home"]) #app > .section {
+        margin: 12px;
+        padding: 14px;
+        max-width: calc(100% - 24px);
+    }
+
+    .px-customer #app > .section, .px-unified #app > .section {
+        padding: 0 !important;
+        gap: 14px;
+    }
+
+    #app h2 {
+        font-size: clamp(25px, 7vw, 42px);
+        line-height: 1.06;
+        overflow-wrap: anywhere;
+    }
+
+    body[data-page="home"] #app .product-grid, body[data-page="shop"] #app .product-grid, #app .product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    #app .product {
+        padding: 8px;
+    }
+
+    #app .product h3 {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    #app .product small {
+        font-size: 10px;
+    }
+
+    #app .product .edit-product {
+        font-size: 9px;
+        padding: 8px;
+        min-height: 36px;
+    }
+
+    #app .product .sold-label {
+        font-size: 9px;
+        padding: 6px;
+        left: 5px;
+    }
+
+    body[data-page="home"] .motion-hero {
+        min-height: 380px;
+    }
+
+    body[data-page="home"] .hero h1 {
+        font-size: clamp(32px, 8.5vw, 60px);
+        line-height: .98;
+    }
+
+    .hero-content {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .story-title92 {
+        padding: 22px;
+    }
+
+    .story-title92 h1, .story-title92 h2 {
+        font-size: clamp(30px, 8vw, 54px);
+        overflow-wrap: anywhere;
+    }
+
+    .story-hero92 {
+        min-height: 380px;
+    }
+
+    .archive-home-editorial92, .story-chapter92 {
+        grid-template-columns: minmax(0,1fr);
+        margin: 12px;
+    }
+
+    .story-reverse92 img, .story-reverse92 > div {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .archive-home-editorial92 > img {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 4/3;
+    }
+
+    .shop-banner97 {
+        height: clamp(200px, 58vw, 340px);
+    }
+
+    .shop-banner97[data-category="jersey"] {
+        height: clamp(230px, 70vw, 360px);
+    }
+
+    .shop-caption97 {
+        max-width: 92%;
+    }
+
+    .shop-caption97 h1 {
+        font-size: clamp(25px, 7vw, 48px);
+        overflow-wrap: anywhere;
+    }
+
+    .px-unified #app .bi-grid, #app .analytics-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .px-unified #app .bi-kpis, .px-unified #app .overview-kpis {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 10px;
+    }
+
+    .px-unified #app .bi-kpis .panel {
+        padding: 12px;
+    }
+
+    .px-unified #app .bi-kpis .metric {
+        font-size: clamp(17px,5vw,28px);
+        white-space: normal;
+    }
+
+    #app .px-toolbar > *, #app .bi-tools > * {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #app .form-control, #app .form-select, #app textarea, dialog input, dialog select, dialog textarea {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    #app .btnx {
+        white-space: normal;
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    #app .px8-links {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .profile-fields, .editor-fields {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    dialog:not(#archiveBag91) {
+        max-width: calc(100% - 20px);
+        max-height: 90dvh;
+        padding: 16px;
+        overflow: auto;
+    }
+
+    .editor-head {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .auth-shell {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .auth-brand {
+        padding: 24px;
+    }
+
+    .auth-brand img {
+        max-width: 220px;
+    }
+
+    .auth-form {
+        width: calc(100% - 24px);
+        padding: 20px;
+        margin: 12px auto;
+    }
+
+    footer {
+        padding: 24px 16px !important;
+    }
+
+    footer img {
+        max-width: 180px;
+    }
+
+}
+
+@media (max-width:359px) {
+    .px-unified #app .bi-kpis, .px-unified #app .overview-kpis {
+        grid-template-columns: minmax(0,1fr) !important;
+    }
+
+    #app .product h3 {
+        font-size: 13px;
+    }
+
+}
+
+@media (hover:none) {
+    #app .product .photo img.alternate {
+        opacity: 0 !important;
+    }
+
+    #app .product .photo img:not(.alternate) {
+        opacity: 1 !important;
+    }
+
+}
+
