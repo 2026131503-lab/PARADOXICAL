@@ -1,0 +1,17 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public.px_activity (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner uuid NOT NULL DEFAULT auth.uid(), kind text NOT NULL CHECK(kind IN ('customer','order','submission')), payload jsonb NOT NULL CHECK(octet_length(payload::text)<1500000), status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','rejected')), created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.px_activity ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.px_activity FROM anon,authenticated;
+GRANT SELECT, INSERT ON public.px_activity TO authenticated;
+GRANT UPDATE(status) ON public.px_activity TO authenticated;
+CREATE POLICY "Activity read" ON public.px_activity FOR SELECT TO authenticated USING(owner=auth.uid() OR public.is_catalogue_admin());
+CREATE POLICY "Activity insert" ON public.px_activity FOR INSERT TO authenticated WITH CHECK(owner=auth.uid() AND status='pending');
+CREATE POLICY "Activity review" ON public.px_activity FOR UPDATE TO authenticated USING(public.is_catalogue_admin() AND kind='submission') WITH CHECK(public.is_catalogue_admin() AND kind='submission');
+CREATE TABLE IF NOT EXISTS public.px_content (id integer PRIMARY KEY CHECK(id=1), story text NOT NULL CHECK(length(story)<=12000));
+ALTER TABLE public.px_content ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.px_content TO anon,authenticated;
+GRANT INSERT,UPDATE ON public.px_content TO authenticated;
+CREATE POLICY "Content read" ON public.px_content FOR SELECT USING(true);
+CREATE POLICY "Content insert" ON public.px_content FOR INSERT TO authenticated WITH CHECK(public.is_catalogue_admin());
+CREATE POLICY "Content update" ON public.px_content FOR UPDATE TO authenticated USING(public.is_catalogue_admin()) WITH CHECK(public.is_catalogue_admin());
+COMMIT;
